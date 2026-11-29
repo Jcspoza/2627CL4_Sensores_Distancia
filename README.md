@@ -6,7 +6,7 @@ Indice evolutivo del las clases del taller + libros y webs de referencia:
 
 ### Tópicos que se van a cubrir en Sensores Distancia
 
-1- Recordar el objetivo del curso: radar con servo y sensor distancia
+1- Proyecto General del curso: radar con servo, sensor distancia y visualización tipo radar
 
 2- Panorama de sensores de distancia básicos
 
@@ -55,12 +55,77 @@ Indice evolutivo del las clases del taller + libros y webs de referencia:
 
 ---
 
-## 1. Conceptos teóricos previos: Ondas cuadradas
+## 1. Proyecto General del curso: radar con servo, sensor distancia y visualización tipo radar
 
-# 
+He hecho una web para ir acumulando los desarrollos hechos en cada clase, del proyecto general del curso. 
 
-## 6. Control de servos con POO
+En la versión actual de esa web, del 2 de diciembre 2026, se muestran tutoriales en lso que basarse para aprender y opciones de configuración del proyecto.
+
+[Proyecto General del curso 26 27 CMM BML: Radar en uPython · GitHub](https://github.com/Jcspoza/2627PG_Radar_uPython)
+
+## 2. Panorama de sensores de distancia básicos
+
+Una buena panorámica de sensores de distancia esta ya contada en una de las paginas de referencia que usamos normalmente para aprender micropython con la Pico
+
+ [Micropython con Pico - Distance Sensors - Learning MicroPython](https://dmccreary.github.io/learning-micropython/chapters/09-temp-distance-sensors/#ir-distance-sensors)
+
+o su pagina en github que es mas completa
+
+[GitHub - dmccreary/learning-micropython · GitHub](https://github.com/dmccreary/learning-micropython)
+
+En esa web se tratan los 3 sensores basicos:
+
+* Sensor IR
+
+* Sensor de ultrasonidos y
+
+* Sensor ToF
+
+Lee para tener una idea básica
+
+## Sensor IR
+
+Es el mas básico. No esta en el Kit de SF y normalmente NO mide distancia, sino que reacciona a una distancia fijada.
+
+yo he usado un modelo muy típico que es el **KY-032** que se puede comprar en [amazon ](https://www.amazon.es/Youmile-evitaci%C3%B3n-obst%C3%A1culos-infrarrojos-Electronics/dp/B09699DKWG/ref=pd_ci_mcx_mh_mcx_views_0_title?pd_rd_w=PyHhn&content-id=amzn1.sym.0a2094ea-ad73-42f7-866c-215dbe4d5b59%3Aamzn1.symc.30e3dbb4-8dd8-4bad-b7a1-a45bcdbc49b8&pf_rd_p=0a2094ea-ad73-42f7-866c-215dbe4d5b59&pf_rd_r=GT9NEAEB23TQSGNG9KB5&pd_rd_wg=yHzwH&pd_rd_r=f62a0f18-1e82-4c46-b93b-4af161eaca52&pd_rd_i=B09699DKWG) o aliexpres
+
+IMPORTANTE : comprueba que el modulo que compres funcione a 3.3 volt
+
+Programa de hw test
+
+[Rbhwt_IRdist_1_0.py](Rbhwt_IRdist_1_0.py)
+
+Analizar el programa es muy sencillo 
+
+AVANZADO
+Muchos sensores de obstáculos tipo **FC-51** o similares sí utilizan un **LM393** como comparador analógico.
+
+En cambio, el KY-032 clásico suele usar:
+
+- **NE555** para generar la portadora IR de 38 kHz, o 48khz ( en mi caso)
+- Un receptor IR demodulador, parecido al de los mandos a distancia, que solo responde a 38khz o 48khz en mi caso
+
+Por eso cuando ves el integrado de 8 patas en tu placa marcado como **NE555**, tienes la versión original del KY-032.
+
+**¿Por qué modular a 38 kHz ( o 48Khz en mi caso?)**
+
+Si el LED emitiera luz infrarroja continua:
+
+- El sol.
+- Las lámparas LED.
+- Las bombillas halógenas.
+- Otras fuentes IR.
+
+generarían muchas falsas detecciones.
+
+Al modular la señal a 38 kHz, o 48Khz, el receptor puede distinguir entre:
+
+✅ luz IR procedente del propio emisor.
+
+❌ luz ambiental.
+
+Por eso el KY-032 suele ser mucho más inmune al ruido que otros sensores IR muy baratos.
 
 ---
 
-Todo:
+Todo: 
