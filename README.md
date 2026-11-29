@@ -45,12 +45,20 @@ Indice evolutivo del las clases del taller + libros y webs de referencia:
 | [sensor ultrasonidos completo](https://www.profetolocka.com.ar/2020/12/19/micropython-usando-el-sensor-hc-sr04/)                                                |        | Maneja cambio de 5volt a 3.3 volt y excepciones |
 |                                                                                                                                                                 |        |                                                 |
 
-### Programas importantes de la clase
+### Librerías y Programas importantes de la clase
+
+
+
+| HW                                          | Link libreria                                                                                     | Notas                                               |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| HC SR04 - Sensor distancia por ultrasonidos | [Micropython driver for ultrasonic sensor HC-SR04](https://github.com/rsc1975/micropython-hcsr04) | Autor [Roberto Sanchez](https://github.com/rsc1975) |
+|                                             |                                                                                                   |                                                     |
+|                                             |                                                                                                   |                                                     |
 
 | Programa                                   | Montaje | Objetivo | Notas HW |
 | ------------------------------------------ | ------- | -------- | -------- |
 | [Rbhwt_IRdist_1_0.py](Rbhwt_IRdist_1_0.py) | SIR#1   |          |          |
-|                                            |         |          |          |
+|                                            | SUS#1   |          |          |
 |                                            |         |          |          |
 
 ---
@@ -126,21 +134,15 @@ Al modular la señal a 38 kHz, o 48Khz, el receptor puede distinguir entre:
 
 Por eso el KY-032 suele ser mucho más inmune al ruido que otros sensores IR muy baratos.
 
-
-
 ## 4. Sensor Ultrasónico HC SR04
 
 Aunque disponemos de tutoriales de Sunfounder en el kit kepler y en el tutorial de os 3 sensores antes indicado , el tutorial mas completo y con mejor manejo del sensor es este 
 
 [sensor ultrasonidos completo](https://www.profetolocka.com.ar/2020/12/19/micropython-usando-el-sensor-hc-sr04/)
 
-
-
 IMPORTANTE: Los sensores modernos del tipo HCSR04 funciona tanto a 3,3 volt como a 5.0 volt, pero **si tenéis un sensor antiguo SOLO funcionara a 5volt**. Tiene un arreglo relativamente sencillo al tener que adaptar solo la señal de entrada a uC : ver el tutorial indicado
 
 Como el sensor del kit kepler funciona a 3,3 volt, no complicaremos el montaje con adaptadores de entrada 
-
-
 
 ---
 
