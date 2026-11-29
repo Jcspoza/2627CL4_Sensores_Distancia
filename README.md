@@ -39,19 +39,19 @@ Indice evolutivo del las clases del taller + libros y webs de referencia:
 
 ### Enlaces a tutoriales e información
 
-| Tutorial                                                                                                                             | Nivel  | Notas                                           |
-| ------------------------------------------------------------------------------------------------------------------------------------ | ------ | ----------------------------------------------- |
-| [3 tipos programas basicos](https://dmccreary.github.io/learning-micropython/chapters/09-temp-distance-sensors/#ir-distance-sensors) | Básico |                                                 |
-| [sensor ultrasonidos completo](https://www.profetolocka.com.ar/2020/12/19/micropython-usando-el-sensor-hc-sr04/)                     |        | maneja cambio de 5volt a 3.3 volt y excepciones |
-|                                                                                                                                      |        |                                                 |
+| Tutorial                                                                                                                                                        | Nivel  | Notas                                           |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----------------------------------------------- |
+| [3 tipos de sensores de distancia + programas básicos](https://dmccreary.github.io/learning-micropython/chapters/09-temp-distance-sensors/#ir-distance-sensors) | Básico | Mal diseño del programa para sensor ultrasonico |
+| [sensor ultrasonidos completo](https://www.profetolocka.com.ar/2020/12/19/micropython-usando-el-sensor-hc-sr04/)                                                |        | Maneja cambio de 5volt a 3.3 volt y excepciones |
+|                                                                                                                                                                 |        |                                                 |
 
 ### Programas importantes de la clase
 
-| Programa | Montaje | Objetivo | Notas HW |
-| -------- | ------- | -------- | -------- |
-|          |         |          |          |
-|          |         |          |          |
-|          |         |          |          |
+| Programa                                   | Montaje | Objetivo | Notas HW |
+| ------------------------------------------ | ------- | -------- | -------- |
+| [Rbhwt_IRdist_1_0.py](Rbhwt_IRdist_1_0.py) | SIR#1   |          |          |
+|                                            |         |          |          |
+|                                            |         |          |          |
 
 ---
 
@@ -83,7 +83,7 @@ En esa web se tratan los 3 sensores basicos:
 
 Lee para tener una idea básica
 
-## Sensor IR
+## 3. Sensor IR
 
 Es el mas básico. No esta en el Kit de SF y normalmente NO mide distancia, sino que reacciona a una distancia fijada.
 
@@ -125,6 +125,22 @@ Al modular la señal a 38 kHz, o 48Khz, el receptor puede distinguir entre:
 ❌ luz ambiental.
 
 Por eso el KY-032 suele ser mucho más inmune al ruido que otros sensores IR muy baratos.
+
+
+
+## 4. Sensor Ultrasónico HC SR04
+
+Aunque disponemos de tutoriales de Sunfounder en el kit kepler y en el tutorial de os 3 sensores antes indicado , el tutorial mas completo y con mejor manejo del sensor es este 
+
+[sensor ultrasonidos completo](https://www.profetolocka.com.ar/2020/12/19/micropython-usando-el-sensor-hc-sr04/)
+
+
+
+IMPORTANTE: Los sensores modernos del tipo HCSR04 funciona tanto a 3,3 volt como a 5.0 volt, pero **si tenéis un sensor antiguo SOLO funcionara a 5volt**. Tiene un arreglo relativamente sencillo al tener que adaptar solo la señal de entrada a uC : ver el tutorial indicado
+
+Como el sensor del kit kepler funciona a 3,3 volt, no complicaremos el montaje con adaptadores de entrada 
+
+
 
 ---
 
