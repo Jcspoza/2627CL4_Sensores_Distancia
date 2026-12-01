@@ -195,6 +195,12 @@ El programa de tes HW básico que usa esta libreria es
 
 ### 4.4 Comprobación precisa de medida de distancia
 
+Se puede usar un montaje simple como este :
+
+![](./doc/hcsr04_mide40cm.jpg)
+
+O hacer al go mas elaborado
+
 Pendiente de hacer en la clase
 
 ---
