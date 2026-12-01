@@ -28,14 +28,14 @@ Indice evolutivo del las clases del taller + libros y webs de referencia:
 
 #### Materiales necesarios
 
-| Material            | Descripcion | Kit SF | Montaje |
-| ------------------- | ----------- | ------ | ------- |
-| uC PICO             |             | SI     |         |
-| Sensor IR           |             | NO     |         |
-| Sensor ultrasonidos |             | SI     |         |
-| Sensor TOF          |             | NO     |         |
-| Cables dupond       |             | SI     |         |
-| Protoboard          |             | SI     |         |
+| Material                                                                                                              | Descripcion                                | Kit SF | Montaje                                                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| uC PICO                                                                                                               |                                            | SI     |                                                                                                                                                   |
+| Sensor IR                                                                                                             | modelo Ky-032                              | NO     | SIR#1                                                                                                                                             |
+| [Sensor ultrasonidos](https://docs.sunfounder.com/projects/pico-2w-kit/en/latest/component/component_ultrasonic.html) | HCSR04 moderno alimentación a 3,3v posible | SI     | SUS#1 : Triger en GPIO12 + Echo en GPIO 13 / alimentación 3,3volt // **Compatible con display SH1106** que usa los GPIOS:4, 5, 16, 17, 18, 19, 20 |
+| Sensor TOF                                                                                                            |                                            | NO     |                                                                                                                                                   |
+| Cables dupond                                                                                                         |                                            | SI     |                                                                                                                                                   |
+| Protoboard                                                                                                            |                                            | SI     |                                                                                                                                                   |
 
 ### Enlaces a tutoriales e información
 
@@ -47,17 +47,17 @@ Indice evolutivo del las clases del taller + libros y webs de referencia:
 
 ### Librerías y Programas importantes de la clase
 
-| HW                                                     | Link LIBRERIA                                                                                     | Notas                                                                                                         |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| HC SR04 - Sensor distancia por ultrasonidos            | [Micropython driver for ultrasonic sensor HC-SR04](https://github.com/rsc1975/micropython-hcsr04) | Autor [Roberto Sanchez](https://github.com/rsc1975) / He hecho una versión mejorada con manejo de excepciones |
-| HC SR04 - Sensor distancia por ultrasonidos - MEJORADA |                                                                                                   |                                                                                                               |
-|                                                        |                                                                                                   |                                                                                                               |
+| HW                                                         | Link LIBRERIA                                                                                     | Notas                                                                                                         |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| HC SR04 - Sensor distancia por ultrasonidos                | [Micropython driver for ultrasonic sensor HC-SR04](https://github.com/rsc1975/micropython-hcsr04) | Autor [Roberto Sanchez](https://github.com/rsc1975) / He hecho una versión mejorada con manejo de excepciones |
+| HC SR04 - Sensor distancia por ultrasonidos - **MEJORADA** | [hcsr04m.py](hcsr04m.py)                                                                          | versión mejorada con manejo de excepciones: mala conexión y fuera de rango                                    |
+|                                                            |                                                                                                   |                                                                                                               |
 
-| Programa                                   | Montaje | Objetivo | Notas HW |
-| ------------------------------------------ | ------- | -------- | -------- |
-| [Rbhwt_IRdist_1_0.py](Rbhwt_IRdist_1_0.py) | SIR#1   |          |          |
-|                                            | SUS#1   |          |          |
-|                                            |         |          |          |
+| Programa                                         | Montaje | Objetivo                                                                                        | Notas HW              |
+| ------------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------- | --------------------- |
+| [Rbhwt_IRdist_1_0.py](Rbhwt_IRdist_1_0.py)       | SIR#1   |                                                                                                 | para el modelo KY-032 |
+| [Rbhwt_HCSR04old_1_0.py](Rbhwt_HCSR04old_1_0.py) | SUS#1   | ANTIGUO NO USAR. Lectura de distancia básica sin usar: `machine.time_pulse_us()`                | modelo HCSR04         |
+| [Rbhwt_HCSR04_3_0.py](Rbhwt_HCSR04_3_0.py)       | SUS#1   | Moderno usa: `machine.time_pulse_us()` + libreria modificada basada en la de de Roberto Sánchez |                       |
 
 ---
 
@@ -158,6 +158,44 @@ El funcionamiento del sensor se puede resumir en 3 imágenes
 
 3. Detalle de tiempos 
    ![](./doc/hcsr04_timing_trig_echo.webp)
+   
+   Manejo básico
+
+### 4.2 Manejo básico (obsoleto)
+
+En muchos tutoriales antiguos de manejo del HCSR04, no utilizan el método relativamente nuevo `machine.time_pulse_us()`que es más preciso que cualquier otro método que utilice Python puro. Incluyo un ejemplo aqui, por una cuestión mas que nada didáctica.
+
+[Rbhwt_HCSR04old_1_0.py](Rbhwt_HCSR04old_1_0.py)
+
+IMPORTANTE : **este programa NO maneja excepciones del tipo**:
+
+* Mala conexión o no conexión ==> prueba a desconectar
+
+* Objeto esta mas allá del rango del sensor ( unos 4,5 metros)
+
+Precisión : según hoja de datos la precisión es de +/- 3mm
+
+### 4.3 Manejo básico - Librería Roberto Sánchez Mejorada
+
+Los tutoriales modernos como el de profe Tolocha usan la libreria de Roberto Sanchez
+
+[GitHub - rsc1975/micropython-hcsr04: Micropython driver for ultrasonic sensor HC-SR04 · GitHub](https://github.com/rsc1975/micropython-hcsr04)
+
+Que funciona bien y usa el nuevo comando de micropython `machine.time_pulse_us()`, pero que **en realidad no maneja correctamente los valores de error de este comando por time out**: -1 y -2
+
+Ver documentación [machine — functions related to the hardware -> machine.time_pulse_us)](https://docs.micropython.org/en/latest/library/machine.html#machine.time_pulse_us)
+
+He modificado ligeramente la libreria para que gestione errores de conexión y de fuera de rango
+
+[hcsr04m.py](hcsr04m.py)
+
+El programa de tes HW básico que usa esta libreria es 
+
+[Rbhwt_HCSR04_3_0.py](Rbhwt_HCSR04_3_0.py)
+
+### 4.4 Comprobación precisa de medida de distancia
+
+Pendiente de hacer en la clase
 
 ---
 
