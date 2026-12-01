@@ -47,13 +47,11 @@ Indice evolutivo del las clases del taller + libros y webs de referencia:
 
 ### Librerías y Programas importantes de la clase
 
-
-
-| HW                                          | Link libreria                                                                                     | Notas                                               |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| HC SR04 - Sensor distancia por ultrasonidos | [Micropython driver for ultrasonic sensor HC-SR04](https://github.com/rsc1975/micropython-hcsr04) | Autor [Roberto Sanchez](https://github.com/rsc1975) |
-|                                             |                                                                                                   |                                                     |
-|                                             |                                                                                                   |                                                     |
+| HW                                                     | Link LIBRERIA                                                                                     | Notas                                                                                                         |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| HC SR04 - Sensor distancia por ultrasonidos            | [Micropython driver for ultrasonic sensor HC-SR04](https://github.com/rsc1975/micropython-hcsr04) | Autor [Roberto Sanchez](https://github.com/rsc1975) / He hecho una versión mejorada con manejo de excepciones |
+| HC SR04 - Sensor distancia por ultrasonidos - MEJORADA |                                                                                                   |                                                                                                               |
+|                                                        |                                                                                                   |                                                                                                               |
 
 | Programa                                   | Montaje | Objetivo | Notas HW |
 | ------------------------------------------ | ------- | -------- | -------- |
@@ -136,13 +134,30 @@ Por eso el KY-032 suele ser mucho más inmune al ruido que otros sensores IR muy
 
 ## 4. Sensor Ultrasónico HC SR04
 
-Aunque disponemos de tutoriales de Sunfounder en el kit kepler y en el tutorial de os 3 sensores antes indicado , el tutorial mas completo y con mejor manejo del sensor es este 
+### 4.1 Intro al sensor
 
-[sensor ultrasonidos completo](https://www.profetolocka.com.ar/2020/12/19/micropython-usando-el-sensor-hc-sr04/)
+Aunque disponemos de [tutoriales de Sunfounder en el kit kepler para el HCSR04](https://docs.sunfounder.com/projects/pico-2w-kit/en/latest/component/component_ultrasonic.html) y en el [tutorial de los 3 sensores de distancia](https://dmccreary.github.io/learning-micropython/chapters/09-temp-distance-sensors/#ir-distance-sensors) antes indicado , el tutorial mas completo y con mejor manejo del sensor es este
 
-IMPORTANTE: Los sensores modernos del tipo HCSR04 funciona tanto a 3,3 volt como a 5.0 volt, pero **si tenéis un sensor antiguo SOLO funcionara a 5volt**. Tiene un arreglo relativamente sencillo al tener que adaptar solo la señal de entrada a uC : ver el tutorial indicado
+[Sensor ultrasonidos completo](https://www.profetolocka.com.ar/2020/12/19/micropython-usando-el-sensor-hc-sr04/)
 
-Como el sensor del kit kepler funciona a 3,3 volt, no complicaremos el montaje con adaptadores de entrada 
+IMPORTANTE: Los sensores modernos del tipo HCSR04 funciona tanto a 3,3 volt como a 5.0 volt, pero **si tenéis un sensor antiguo SOLO funcionara a 5volt**. Tiene un arreglo relativamente sencillo al tener que adaptar solo la señal de entrada a uC : [Ver el tutorial de profe tolocha](https://www.profetolocka.com.ar/2020/12/19/micropython-usando-el-sensor-hc-sr04/)(https://www.profetolocka.com.ar/2020/12/19/micropython-usando-el-sensor-hc-sr04/)
+
+Como el sensor del kit kepler funciona a 3,3 volt, no complicaremos el montaje con adaptadores de entrada
+
+Hay un **video bastante bueno sobre HCSR04**que dura solo 5 minutos y que merece la pena
+
+[How Ultrasonic Sensor Works ? 3D Animated 🔥](https://youtu.be/iwD9RiqIHQw?si=9PWsr-YyhEEEDZZb)
+
+El funcionamiento del sensor se puede resumir en 3 imágenes
+
+1. ¿Qué son los ultrasonidos?
+   ![](./doc/ultrasonic.png)
+
+2. Funcionamiento del sensor de distancia ultrasonico HCSR04
+   ![](./doc/ultrasonic_prin.webp)
+
+3. Detalle de tiempos 
+   ![](./doc/hcsr04_timing_trig_echo.webp)
 
 ---
 
