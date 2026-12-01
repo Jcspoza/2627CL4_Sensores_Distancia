@@ -13,16 +13,17 @@
 
 # Informative block - Start
 p_ucontroler = "Pico _,W,2,2W"
-p_HWdesc = "Sensor distancia HCSR04 Trigger GPIO12, Echo GPIO13 // 3,3 volt"
+p_HWdesc = "Sensor distancia HCSR04 Trigger GPIO12, Echo GPIO13 // 3,3v"
 p_keyLib = "hcsr04m adaptada de github.com/rsc1975/micropython-hcsr04"
 p_project = "Basic HW test Ultrasonic distance HCSR04"
 p_file = "Rbhwt_HCSR04_3_0"
 p_version = "3.0"
 print(f"Project: {p_project} - Version: {p_version}")
-print(f"Extra HW & connections : {p_HWdesc}")
+print(f"Extra HW & connect.: {p_HWdesc}")
 print(f"Key library : {p_keyLib}")
 print(f"Fichero del script : {p_file}")
 print(f"Valid for Microcontroler: {p_ucontroler}")
+print("=====================================================================")
 # Informative block - End
 
 from hcsr04m import HCSR04
@@ -32,7 +33,8 @@ medidor = HCSR04(trigger_pin = 12, echo_pin = 13)
 while True:
     try:
         distancia = medidor.distance_cm()
-        print(f"Distancia = {distancia} cm")
+        print(f"Distancia = {distancia:.1f} cm +/- 0.3 cm")
         sleep(1)
     except OSError as ex:
         print("Error!", ex)
+        sleep(1)
